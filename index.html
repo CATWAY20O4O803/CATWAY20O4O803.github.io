@@ -14,7 +14,7 @@
   :root{
     --bg:#eef4f2; --surface:#ffffff; --surface2:#e3eeea; --ink:#10243c; --muted:#4c6178;
     --line:#c9dcd6; --navy:#12263f; --teal:#0e8a73; --mint:#5ec8b4; --amber:#d98a1f;
-    --chip:#e3eeea; --code-bg:#12263f; --code-ink:#c9f2e4; --shadow:0 18px 40px rgba(18,38,63,.14);
+    --chip:#e3eeea; --shadow:0 18px 40px rgba(18,38,63,.14);
     color-scheme:light;
   }
   @media (prefers-color-scheme: dark){
@@ -143,21 +143,12 @@
   .tl h3{margin:2px 0 4px;font-size:1.05rem}
   .tl p{margin:0;color:var(--muted)}
 
-  /* beyond + deploy */
+  /* beyond */
   .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
   .panel h3{margin:0 0 8px}
   .panel p{margin:0;color:var(--muted)}
   .panel .big{font-family:"JetBrains Mono",monospace;font-size:2rem;font-weight:800;color:var(--teal);line-height:1.15}
-  .steps{counter-reset:step;display:grid;gap:14px;margin:0;padding:0;list-style:none}
-  .steps li{counter-increment:step;display:grid;grid-template-columns:42px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
-  .steps li::before{content:counter(step);width:38px;height:38px;border-radius:11px;background:var(--navy);color:var(--mint);font-family:"JetBrains Mono",monospace;font-weight:800;display:grid;place-items:center;font-size:1.05rem}
-  .steps h3{margin:4px 0 6px}
-  .steps p{margin:0;color:var(--muted)}
-  code{font-family:"JetBrains Mono",monospace;background:var(--code-bg);color:var(--code-ink);padding:2px 8px;border-radius:7px;font-size:.9em;word-break:break-all}
-  .code-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
-  .code-row code{padding:10px 14px;font-size:.95rem}
-  .todo{margin:14px 0 0;padding-left:1.2em;color:var(--muted);display:grid;gap:6px}
   .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--navy);color:#eafff7;padding:12px 22px;border-radius:999px;font-weight:800;transition:transform .25s;z-index:50;box-shadow:var(--shadow);max-width:92vw;text-align:center}
   .toast.show{transform:translate(-50%,0)}
   footer{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.92rem}
@@ -185,7 +176,6 @@
       <a href="#projects">專案</a>
       <a href="#skills">技能</a>
       <a href="#timeline">歷程</a>
-      <a href="#deploy">上線指南</a>
     </nav>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="切換深色或淺色模式">深／淺色</button>
     <a class="icon-btn gh-btn" href="https://github.com/CATWAY20O4O803" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">GitHub ↗</a>
@@ -322,54 +312,6 @@
     </div>
   </section>
 
-  <!-- ===== 上線指南 ===== -->
-  <section id="deploy" aria-labelledby="deploy-h">
-    <div class="sec-head"><span class="mono">06</span><h2 id="deploy-h">把這頁架上 GitHub Pages</h2></div>
-    <p class="sec-sub">這頁就是一個 <span class="mono">index.html</span> 加一張頭像圖，不用任何框架。照下面四步，你的作品集就會出現在自己的網址上，之後改內容只要改這個檔案再 push。</p>
-    <ol class="steps">
-      <li>
-        <div>
-          <h3>建一個專用 repo</h3>
-          <p>在 GitHub 新建公開 repo，名稱必須剛好是你的帳號加 <span class="mono">.github.io</span>（注意帳號裡是英文字母 O，不是數字 0）：</p>
-          <div class="code-row"><code>CATWAY20O4O803.github.io</code><button class="btn" type="button" data-copy="CATWAY20O4O803.github.io">複製 repo 名稱</button></div>
-        </div>
-      </li>
-      <li>
-        <div>
-          <h3>下載這頁的檔案</h3>
-          <p>下載 <span class="mono">index.html</span> 和頭像圖；頭像要放在 repo 的 <span class="mono">assets/</span> 資料夾裡，路徑才對得上。</p>
-          <div class="code-row">
-            <button class="btn primary" type="button" id="downloadHtml">下載 index.html</button>
-            <a class="btn" href="data:image/png;base64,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" download="avatar.png">下載 avatar.png</a>
-          </div>
-        </div>
-      </li>
-      <li>
-        <div>
-          <h3>上傳並開啟 Pages</h3>
-          <p>把檔案 push 到 repo（或在 GitHub 網頁用 Upload files），再到 repo 的 <strong>Settings → Pages</strong>，Source 選 <strong>Deploy from a branch</strong>、分支選 <strong>main / (root)</strong>，存檔後等一兩分鐘。</p>
-        </div>
-      </li>
-      <li>
-        <div>
-          <h3>完成，網址就是你的門面</h3>
-          <p>網站會上線在下面這個網址。把連結放進 GitHub 個人檔案的 Website 欄位、履歷和社群簡介，之後新增專案就改檔案裡的 <span class="mono">PROJECTS</span> 清單。</p>
-          <div class="code-row"><code>https://catway20o4o803.github.io/</code><button class="btn" type="button" data-copy="https://catway20o4o803.github.io/">複製網址</button></div>
-        </div>
-      </li>
-    </ol>
-
-    <div class="panel" style="margin-top:16px">
-      <h3>順手讓 GitHub 本身更好看</h3>
-      <p>作品集是門面，repo 列表是內裝。目前幾個 repo 還沒有說明文字，補上之後別人一眼就懂你在做什麼：</p>
-      <ul class="todo">
-        <li>幫每個 repo 補一句 Description（例如 fish_distinguish 目前是空白）和 Topics 標籤。</li>
-        <li>在個人檔案 Pin 最能代表你的 3–4 個專案：fish_distinguish、biological-machine、Communication_Esp32_to_PC。</li>
-        <li>建一個跟帳號同名的 repo 放 profile README，寫自我介紹並連到這個作品集。</li>
-        <li>machine_learning 目前是空的——放第一份課程筆記或實驗進去，它就是研究所階段的起點。</li>
-      </ul>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -496,17 +438,6 @@
     });
   });
 
-  /* download this page as index.html for GitHub Pages */
-  document.getElementById("downloadHtml").addEventListener("click", function(){
-    var html = "<!doctype html>\n" + document.documentElement.outerHTML;
-    var blob = new Blob([html], { type: "text/html;charset=utf-8" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "index.html";
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
-    showToast("已下載 index.html，記得頭像放進 assets/ 資料夾");
-  });
 
   /* theme toggle (session only) */
   document.getElementById("themeBtn").addEventListener("click", function(){
