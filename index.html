@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="施凱崴（CATWAY20O4O803）的作品集：機器學習、嵌入式與 IoT、Unity 遊戲專案。" />
+<link rel="icon" href="data:image/png;base64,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" />
+<title>施凱崴 CATWAY — 作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#eef4f2; --surface:#ffffff; --surface2:#e3eeea; --ink:#10243c; --muted:#4c6178;
+    --line:#c9dcd6; --navy:#12263f; --teal:#0e8a73; --mint:#5ec8b4; --amber:#d98a1f;
+    --chip:#e3eeea; --code-bg:#12263f; --code-ink:#c9f2e4; --shadow:0 18px 40px rgba(18,38,63,.14);
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0a1728; --surface:#12263f; --surface2:#0f2036; --ink:#e8f3f0; --muted:#a7bccb;
+      --line:#24425f; --teal:#5ec8b4; --chip:#173350; --shadow:0 18px 40px rgba(0,0,0,.4);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0a1728; --surface:#12263f; --surface2:#0f2036; --ink:#e8f3f0; --muted:#a7bccb;
+    --line:#24425f; --teal:#5ec8b4; --chip:#173350; --shadow:0 18px 40px rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+  a{color:var(--teal)}
+  button,input,select{min-height:40px;font:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;text-decoration:none;color:var(--ink);min-height:40px}
+  .brand img{width:34px;height:34px;border-radius:8px;image-rendering:pixelated;border:2px solid var(--navy)}
+  .brand .mono{letter-spacing:.04em}
+  .brand .cursor{display:inline-block;width:9px;height:18px;background:var(--mint);vertical-align:-3px;animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  nav.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  nav.links a{color:var(--muted);text-decoration:none;font-weight:700;padding:8px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+  nav.links a:hover{color:var(--ink);background:var(--chip)}
+  .icon-btn{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700}
+  .gh-btn{background:var(--navy);color:#eafff7!important;border:1px solid var(--navy)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .gh-btn{background:var(--mint);color:#0a1728!important;border-color:var(--mint)} }
+  :root[data-theme="dark"] .gh-btn{background:var(--mint);color:#0a1728!important;border-color:var(--mint)}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center;padding:56px 0 40px}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:.86rem;color:var(--teal);font-weight:600;word-break:break-all}
+  h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.12;margin:.35em 0 .3em;font-weight:900;letter-spacing:.01em}
+  h1 .cat{color:var(--teal)}
+  .lede{font-size:1.12rem;color:var(--muted);max-width:36em;margin:0 0 26px}
+  .lede strong{color:var(--ink)}
+  .cta{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:12px;font-weight:800;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+  .btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .btn.primary{color:#06231c} }
+  :root[data-theme="dark"] .btn.primary{color:#06231c}
+  .btn:hover{transform:translateY(-1px)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .stat b{display:block;font-size:1.55rem;line-height:1.1;font-family:"JetBrains Mono",monospace}
+  .stat span{font-size:.85rem;color:var(--muted);font-weight:700}
+
+  .idcard{background:var(--navy);color:#e8f3f0;border-radius:20px;padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .idcard::after{content:"";position:absolute;inset:auto -40px -70px auto;width:190px;height:190px;background:var(--mint);opacity:.16;transform:rotate(45deg)}
+  .idcard .dots{display:flex;gap:7px;margin-bottom:18px}
+  .idcard .dots i{width:11px;height:11px;border-radius:50%;background:#33587e}
+  .idcard .dots i:first-child{background:var(--mint)}
+  .idcard img{width:128px;height:128px;border-radius:16px;image-rendering:pixelated;border:3px solid var(--mint);display:block}
+  .idcard h2{margin:16px 0 2px;font-size:1.5rem}
+  .idcard .handle{font-family:"JetBrains Mono",monospace;color:var(--mint);font-size:.95rem;word-break:break-all}
+  .idcard dl{margin:18px 0 0;display:grid;gap:8px;font-size:.95rem;position:relative;z-index:1}
+  .idcard dl div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #24425f;padding-top:8px}
+  .idcard dt{color:#a7bccb}.idcard dd{margin:0;font-weight:700;text-align:right}
+
+  section{padding:44px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+  .sec-head h2{font-size:1.7rem;margin:0;font-weight:900}
+  .sec-head .mono{color:var(--teal);font-size:.9rem;font-weight:600}
+  .sec-sub{color:var(--muted);margin:-8px 0 20px;max-width:44em}
+
+  /* focus rows */
+  .focus{border-top:1px solid var(--line)}
+  .focus-row{display:grid;grid-template-columns:64px 1fr 1.4fr;gap:18px;padding:20px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+  .focus-row .no{font-family:"JetBrains Mono",monospace;color:var(--amber);font-weight:800;font-size:1.1rem}
+  .focus-row h3{margin:0;font-size:1.15rem}
+  .focus-row p{margin:0;color:var(--muted)}
+
+  /* projects */
+  .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+  .chip-btn{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:8px 16px;font-weight:800}
+  .chip-btn[aria-pressed="true"]{background:var(--navy);color:#eafff7;border-color:var(--navy)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .chip-btn[aria-pressed="true"]{background:var(--mint);color:#0a1728;border-color:var(--mint)} }
+  :root[data-theme="dark"] .chip-btn[aria-pressed="true"]{background:var(--mint);color:#0a1728;border-color:var(--mint)}
+  .controls .spacer{flex:1}
+  .controls input[type="search"],.controls select{background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:8px 14px}
+  .controls input[type="search"]{min-width:190px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+  .card:hover{border-color:var(--mint);box-shadow:var(--shadow)}
+  .card .cat{font-family:"JetBrains Mono",monospace;font-size:.78rem;font-weight:700;color:var(--teal);letter-spacing:.05em}
+  .card h3{margin:0;font-size:1.12rem;word-break:break-word}
+  .card h3 a{color:var(--ink);text-decoration:none}
+  .card h3 a:hover{color:var(--teal);text-decoration:underline}
+  .card p{margin:0;color:var(--muted);flex:1}
+  .card .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:.86rem;color:var(--muted);align-items:center}
+  .lang-dot{width:11px;height:11px;border-radius:50%;display:inline-block;vertical-align:-1px;margin-right:5px}
+  .card .open{font-weight:800;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+  .empty{border:1.5px dashed var(--line);border-radius:16px;padding:34px;text-align:center;color:var(--muted)}
+  .count-note{color:var(--muted);font-size:.9rem;margin-top:14px}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .bar-row{margin-bottom:16px}
+  .bar-row .lab{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
+  .bar-row .lab span{color:var(--muted);font-weight:500;font-size:.9rem}
+  .bar{height:12px;background:var(--surface2);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:999px;background:var(--teal)}
+  .bar i.amber{background:var(--amber)} .bar i.navy{background:#33587e} .bar i.mint{background:var(--mint)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips span{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.92rem}
+  .skills h3{margin:0 0 14px}
+
+  /* timeline */
+  .tl{border-left:3px solid var(--line);margin-left:8px;padding-left:26px;display:grid;gap:22px}
+  .tl div{position:relative}
+  .tl div::before{content:"";position:absolute;left:-35px;top:7px;width:15px;height:15px;border-radius:4px;background:var(--mint);border:3px solid var(--bg)}
+  .tl .when{font-family:"JetBrains Mono",monospace;color:var(--teal);font-weight:700;font-size:.88rem}
+  .tl h3{margin:2px 0 4px;font-size:1.05rem}
+  .tl p{margin:0;color:var(--muted)}
+
+  /* beyond + deploy */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .panel h3{margin:0 0 8px}
+  .panel p{margin:0;color:var(--muted)}
+  .panel .big{font-family:"JetBrains Mono",monospace;font-size:2rem;font-weight:800;color:var(--teal);line-height:1.15}
+  .steps{counter-reset:step;display:grid;gap:14px;margin:0;padding:0;list-style:none}
+  .steps li{counter-increment:step;display:grid;grid-template-columns:42px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .steps li::before{content:counter(step);width:38px;height:38px;border-radius:11px;background:var(--navy);color:var(--mint);font-family:"JetBrains Mono",monospace;font-weight:800;display:grid;place-items:center;font-size:1.05rem}
+  .steps h3{margin:4px 0 6px}
+  .steps p{margin:0;color:var(--muted)}
+  code{font-family:"JetBrains Mono",monospace;background:var(--code-bg);color:var(--code-ink);padding:2px 8px;border-radius:7px;font-size:.9em;word-break:break-all}
+  .code-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .code-row code{padding:10px 14px;font-size:.95rem}
+  .todo{margin:14px 0 0;padding-left:1.2em;color:var(--muted);display:grid;gap:6px}
+  .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--navy);color:#eafff7;padding:12px 22px;border-radius:999px;font-weight:800;transition:transform .25s;z-index:50;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+  .toast.show{transform:translate(-50%,0)}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.92rem}
+  footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr;padding-top:36px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .focus-row{grid-template-columns:44px 1fr}
+    .focus-row p{grid-column:2}
+    .skills,.two{grid-template-columns:1fr}
+    nav.links{order:3;width:100%}
+    .controls input[type="search"]{flex:1;min-width:150px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="回到頂部">
+      <img src="data:image/png;base64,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" alt="" />
+      <span class="mono">CATWAY<span class="cursor" aria-hidden="true"></span></span>
+    </a>
+    <nav class="links" aria-label="頁面章節">
+      <a href="#projects">專案</a>
+      <a href="#skills">技能</a>
+      <a href="#timeline">歷程</a>
+      <a href="#deploy">上線指南</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="切換深色或淺色模式">深／淺色</button>
+    <a class="icon-btn gh-btn" href="https://github.com/CATWAY20O4O803" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">GitHub ↗</a>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <!-- ===== Hero：改名字／標語就改這一段 ===== -->
+  <div class="hero">
+    <div>
+      <p class="eyebrow">$ whoami → github.com/CATWAY20O4O803</p>
+      <h1>施凱崴<br /><span class="cat">CATWAY</span> 的作品集</h1>
+      <p class="lede"><strong>NPTU CSAI</strong> 背景、目前就讀研究所。從 ESP32 感測器、機器人一路做到機器學習與影像辨識——這裡整理我在 GitHub 上的公開專案，看看我把什麼東西真的做出來了。</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">看專案 ↓</a>
+        <a class="btn" href="https://github.com/CATWAY20O4O803?tab=repositories" target="_blank" rel="noopener">全部 Repo ↗</a>
+        <button class="btn" type="button" data-copy="CATWAY20O4O803">複製 GitHub 帳號</button>
+      </div>
+      <div class="stats" aria-label="GitHub 統計">
+        <div class="stat"><b>8</b><span>公開專案</span></div>
+        <div class="stat"><b>5</b><span>含 Python 的專案</span></div>
+        <div class="stat"><b>2</b><span>嵌入式 C++ 專案</span></div>
+        <div class="stat"><b>2023</b><span>加入 GitHub</span></div>
+      </div>
+    </div>
+    <aside class="idcard" aria-label="個人檔案卡">
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <img src="data:image/png;base64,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" alt="CATWAY 的 GitHub 像素風頭像" width="128" height="128" />
+      <h2>施凱崴</h2>
+      <div class="handle">@CATWAY20O4O803</div>
+      <dl>
+        <div><dt>背景</dt><dd>NPTU CSAI</dd></div>
+        <div><dt>目前</dt><dd>研究生</dd></div>
+        <div><dt>主攻</dt><dd>ML・IoT・嵌入式</dd></div>
+        <div><dt>公開 Repo</dt><dd>8 個</dd></div>
+      </dl>
+    </aside>
+  </div>
+
+  <!-- ===== 現在在做 ===== -->
+  <section aria-labelledby="focus-h">
+    <div class="sec-head"><span class="mono">01</span><h2 id="focus-h">現在在做什麼</h2></div>
+    <div class="focus">
+      <div class="focus-row">
+        <span class="no">ML</span>
+        <h3>機器學習與影像</h3>
+        <p>研究所課程涵蓋機器學習與高光譜影像處理；GitHub 上有魚類辨識的 Notebook 實驗，新的 <span class="mono">machine_learning</span> repo 也剛開好，準備放課程與研究成果。</p>
+      </div>
+      <div class="focus-row">
+        <span class="no">IoT</span>
+        <h3>嵌入式與物聯網</h3>
+        <p>ESP32 與 PC 通訊、陀螺儀加血氧感測的生醫裝置、雲端運算與物聯網課程——軟硬體交界是我最早、也最持續的戰場。</p>
+      </div>
+      <div class="focus-row">
+        <span class="no">SEC</span>
+        <h3>網路安全與系統</h3>
+        <p>企業網路安全技術課程進行中。把系統做得出來之後，下一步是把它做得安全。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 專案：資料在頁面下方 script 的 PROJECTS 陣列，加新專案往那裡加一筆 ===== -->
+  <section id="projects" aria-labelledby="projects-h">
+    <div class="sec-head"><span class="mono">02</span><h2 id="projects-h">公開專案</h2></div>
+    <p class="sec-sub">以下 8 個是 GitHub 上的公開 repo（2026-12-13 快照）。可以用分類、關鍵字或排序找專案，點標題直接進 repo。</p>
+    <div class="controls" role="group" aria-label="專案篩選">
+      <button class="chip-btn" type="button" data-filter="all" aria-pressed="true">全部</button>
+      <button class="chip-btn" type="button" data-filter="ml" aria-pressed="false">機器學習與資料</button>
+      <button class="chip-btn" type="button" data-filter="iot" aria-pressed="false">嵌入式與 IoT</button>
+      <button class="chip-btn" type="button" data-filter="game" aria-pressed="false">遊戲</button>
+      <span class="spacer"></span>
+      <input type="search" id="search" placeholder="搜尋專案…" aria-label="搜尋專案" />
+      <select id="sort" aria-label="排序方式">
+        <option value="recent">最近更新</option>
+        <option value="name">名稱 A–Z</option>
+        <option value="oldest">最早建立</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>沒有符合的專案，換個關鍵字或分類試試。</div>
+    <p class="count-note" id="countNote" aria-live="polite"></p>
+  </section>
+
+  <!-- ===== 技能 ===== -->
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="sec-head"><span class="mono">03</span><h2 id="skills-h">技能地圖</h2></div>
+    <p class="sec-sub">長條是「有幾個公開專案用到」，不是自評分數——每個數字都點得回上面的 repo。</p>
+    <div class="skills">
+      <div>
+        <h3>語言與工具（依專案數）</h3>
+        <div class="bar-row"><div class="lab">Python <span>5 / 8 個專案</span></div><div class="bar"><i style="width:62.5%"></i></div></div>
+        <div class="bar-row"><div class="lab">C++（嵌入式） <span>2 / 8 個專案</span></div><div class="bar"><i class="amber" style="width:25%"></i></div></div>
+        <div class="bar-row"><div class="lab">Jupyter Notebook <span>1 / 8 個專案</span></div><div class="bar"><i class="mint" style="width:12.5%"></i></div></div>
+        <div class="bar-row"><div class="lab">Unity <span>1 / 8 個專案</span></div><div class="bar"><i class="navy" style="width:12.5%"></i></div></div>
+      </div>
+      <div>
+        <h3>領域關鍵字</h3>
+        <div class="chips">
+          <span>機器學習</span><span>影像辨識</span><span>高光譜影像</span>
+          <span>ESP32</span><span>感測器整合</span><span>陀螺儀</span><span>血氧感測</span>
+          <span>資料擷取</span><span>天氣資料</span><span>機器人</span>
+          <span>Unity 遊戲</span><span>雲端與 IoT</span><span>企業網路安全</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 歷程 ===== -->
+  <section id="timeline" aria-labelledby="timeline-h">
+    <div class="sec-head"><span class="mono">04</span><h2 id="timeline-h">一路走來</h2></div>
+    <div class="tl">
+      <div><span class="when">2023-04</span><h3>加入 GitHub</h3><p>註冊 @CATWAY20O4O803，開始把作品放到公開的地方。</p></div>
+      <div><span class="when">2024-06</span><h3>第一個公開專案：robot</h3><p>Python 機器人專案，是目前最早的公開紀錄。</p></div>
+      <div><span class="when">2025</span><h3>硬體與遊戲並進</h3><p>生醫感測裝置（陀螺儀＋血氧）、Unity 遊戲、天氣報告、ESP32 通訊與資料擷取陸續上線。</p></div>
+      <div><span class="when">2026-04</span><h3>轉向機器學習</h3><p>fish_distinguish 魚類辨識 Notebook 發布，幾個舊專案也同步整理更新。</p></div>
+      <div><span class="when">2026-11 →</span><h3>研究所階段</h3><p>新開 machine_learning repo；課程主軸是機器學習、高光譜影像、雲端 IoT 與網路安全。</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 程式之外 ===== -->
+  <section aria-labelledby="beyond-h">
+    <div class="sec-head"><span class="mono">05</span><h2 id="beyond-h">程式之外</h2></div>
+    <div class="two">
+      <div class="panel">
+        <div class="big">R 15400</div>
+        <h3>maimai</h3>
+        <p>音遊 Rating 從 14864 一路打到 15400（2026 年內）。跟寫程式一樣：看數字、找弱點、慢慢磨上去。</p>
+      </div>
+      <div class="panel">
+        <div class="big">1000+ 天</div>
+        <h3>日語學習</h3>
+        <p>Duolingo 連勝破千天，現在自學準備 JLPT N4。每天一點點，是我最相信的進步方式。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 上線指南 ===== -->
+  <section id="deploy" aria-labelledby="deploy-h">
+    <div class="sec-head"><span class="mono">06</span><h2 id="deploy-h">把這頁架上 GitHub Pages</h2></div>
+    <p class="sec-sub">這頁就是一個 <span class="mono">index.html</span> 加一張頭像圖，不用任何框架。照下面四步，你的作品集就會出現在自己的網址上，之後改內容只要改這個檔案再 push。</p>
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>建一個專用 repo</h3>
+          <p>在 GitHub 新建公開 repo，名稱必須剛好是你的帳號加 <span class="mono">.github.io</span>（注意帳號裡是英文字母 O，不是數字 0）：</p>
+          <div class="code-row"><code>CATWAY20O4O803.github.io</code><button class="btn" type="button" data-copy="CATWAY20O4O803.github.io">複製 repo 名稱</button></div>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>下載這頁的檔案</h3>
+          <p>下載 <span class="mono">index.html</span> 和頭像圖；頭像要放在 repo 的 <span class="mono">assets/</span> 資料夾裡，路徑才對得上。</p>
+          <div class="code-row">
+            <button class="btn primary" type="button" id="downloadHtml">下載 index.html</button>
+            <a class="btn" href="data:image/png;base64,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" download="avatar.png">下載 avatar.png</a>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>上傳並開啟 Pages</h3>
+          <p>把檔案 push 到 repo（或在 GitHub 網頁用 Upload files），再到 repo 的 <strong>Settings → Pages</strong>，Source 選 <strong>Deploy from a branch</strong>、分支選 <strong>main / (root)</strong>，存檔後等一兩分鐘。</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>完成，網址就是你的門面</h3>
+          <p>網站會上線在下面這個網址。把連結放進 GitHub 個人檔案的 Website 欄位、履歷和社群簡介，之後新增專案就改檔案裡的 <span class="mono">PROJECTS</span> 清單。</p>
+          <div class="code-row"><code>https://catway20o4o803.github.io/</code><button class="btn" type="button" data-copy="https://catway20o4o803.github.io/">複製網址</button></div>
+        </div>
+      </li>
+    </ol>
+
+    <div class="panel" style="margin-top:16px">
+      <h3>順手讓 GitHub 本身更好看</h3>
+      <p>作品集是門面，repo 列表是內裝。目前幾個 repo 還沒有說明文字，補上之後別人一眼就懂你在做什麼：</p>
+      <ul class="todo">
+        <li>幫每個 repo 補一句 Description（例如 fish_distinguish 目前是空白）和 Topics 標籤。</li>
+        <li>在個人檔案 Pin 最能代表你的 3–4 個專案：fish_distinguish、biological-machine、Communication_Esp32_to_PC。</li>
+        <li>建一個跟帳號同名的 repo 放 profile README，寫自我介紹並連到這個作品集。</li>
+        <li>machine_learning 目前是空的——放第一份課程筆記或實驗進去，它就是研究所階段的起點。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> 施凱崴（CATWAY20O4O803）</span>
+    <span>專案資料快照：2026-12-13，來源 <a href="https://github.com/CATWAY20O4O803" target="_blank" rel="noopener">github.com/CATWAY20O4O803</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  /* ===== 專案資料（2026-12-13 自 GitHub 取得）=====
+     新增專案：在陣列裡加一筆即可，cat 可填 ml / iot / game */
+  var PROJECTS = [
+    { name:"machine_learning", cat:"ml", catLabel:"機器學習與資料", lang:"—", langColor:"#8b9bab",
+      desc:"2026 年 11 月新建立的機器學習 repo，內容建置中——研究所階段的成果會陸續放進來。",
+      created:"2026-11-12", updated:"2026-11-12",
+      url:"https://github.com/CATWAY20O4O803/machine_learning" },
+    { name:"fish_distinguish", cat:"ml", catLabel:"機器學習與資料", lang:"Jupyter Notebook", langColor:"#da5b0b",
+      desc:"魚類辨識的 Notebook 實驗紀錄，是目前最完整的機器學習專案。",
+      created:"2026-04-07", updated:"2026-04-07",
+      url:"https://github.com/CATWAY20O4O803/fish_distinguish" },
+    { name:"-Data-Retrieval", cat:"ml", catLabel:"機器學習與資料", lang:"Python", langColor:"#3572A5",
+      desc:"Python 資料擷取專案（Data Retrieval）。",
+      created:"2025-10-08", updated:"2026-04-07",
+      url:"https://github.com/CATWAY20O4O803/-Data-Retrieval" },
+    { name:"weather-report", cat:"ml", catLabel:"機器學習與資料", lang:"Python", langColor:"#3572A5",
+      desc:"Python 天氣報告小工具，把天氣資料抓下來整理成報告。",
+      created:"2025-05-18", updated:"2026-04-07",
+      url:"https://github.com/CATWAY20O4O803/weather-report" },
+    { name:"biological-machine", cat:"iot", catLabel:"嵌入式與 IoT", lang:"C++", langColor:"#f34b7d",
+      desc:"結合陀螺儀與血氧感測（gyroscope & oximeter）的生醫裝置專案，C++ 為主、Python 輔助。",
+      created:"2025-02-08", updated:"2026-04-07",
+      url:"https://github.com/CATWAY20O4O803/biological-machine" },
+    { name:"Communication_Esp32_to_PC", cat:"iot", catLabel:"嵌入式與 IoT", lang:"C++", langColor:"#f34b7d",
+      desc:"ESP32 與 PC 之間的通訊實作，C++ 加 Python，是物聯網專案的基礎功。",
+      created:"2025-10-08", updated:"2026-04-07",
+      url:"https://github.com/CATWAY20O4O803/Communication_Esp32_to_PC" },
+    { name:"unity", cat:"game", catLabel:"遊戲", lang:"Unity", langColor:"#5ec8b4",
+      desc:"Unity 遊戲專案。寫遊戲是理解即時系統和互動設計最有趣的方式。",
+      created:"2025-04-17", updated:"2025-04-17",
+      url:"https://github.com/CATWAY20O4O803/unity" },
+    { name:"robot", cat:"iot", catLabel:"嵌入式與 IoT", lang:"Python", langColor:"#3572A5",
+      desc:"Python 機器人專案，2024 年的作品，也是 GitHub 上最早的公開紀錄。",
+      created:"2024-06-29", updated:"2024-06-29",
+      url:"https://github.com/CATWAY20O4O803/robot" }
+  ];
+
+  var grid = document.getElementById("grid");
+  var empty = document.getElementById("empty");
+  var countNote = document.getElementById("countNote");
+  var searchInput = document.getElementById("search");
+  var sortSelect = document.getElementById("sort");
+  var activeFilter = "all";
+
+  function esc(s){ return s.replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  function render(){
+    var q = searchInput.value.trim().toLowerCase();
+    var list = PROJECTS.filter(function(p){
+      if (activeFilter !== "all" && p.cat !== activeFilter) return false;
+      if (!q) return true;
+      return (p.name + " " + p.desc + " " + p.lang).toLowerCase().indexOf(q) !== -1;
+    });
+    var mode = sortSelect.value;
+    list.sort(function(a,b){
+      if (mode === "name") return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1;
+      if (mode === "oldest") return a.created < b.created ? -1 : 1;
+      return a.updated > b.updated ? -1 : (a.updated < b.updated ? 1 : 0);
+    });
+    grid.innerHTML = list.map(function(p){
+      return '<article class="card">'
+        + '<span class="cat">' + esc(p.catLabel) + '</span>'
+        + '<h3><a href="' + p.url + '" target="_blank" rel="noopener">' + esc(p.name) + '</a></h3>'
+        + '<p>' + esc(p.desc) + '</p>'
+        + '<div class="meta"><span><span class="lang-dot" style="background:' + p.langColor + '"></span>' + esc(p.lang) + '</span>'
+        + '<span>更新 ' + p.updated + '</span></div>'
+        + '<a class="open" href="' + p.url + '" target="_blank" rel="noopener">在 GitHub 開啟 ↗</a>'
+        + '</article>';
+    }).join("");
+    empty.hidden = list.length !== 0;
+    countNote.textContent = "顯示 " + list.length + " / " + PROJECTS.length + " 個專案";
+  }
+
+  document.querySelectorAll("[data-filter]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      activeFilter = btn.getAttribute("data-filter");
+      document.querySelectorAll("[data-filter]").forEach(function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      render();
+    });
+  });
+  searchInput.addEventListener("input", render);
+  sortSelect.addEventListener("change", render);
+  render();
+
+  /* toast + copy */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2400);
+  }
+  function copyText(text, okMsg){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast(okMsg); }
+      catch(e){ showToast("複製失敗，請手動複製：" + text); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ showToast(okMsg); }, fallback);
+    } else fallback();
+  }
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      copyText(btn.getAttribute("data-copy"), "已複製：" + btn.getAttribute("data-copy"));
+    });
+  });
+
+  /* download this page as index.html for GitHub Pages */
+  document.getElementById("downloadHtml").addEventListener("click", function(){
+    var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+    var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "index.html";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    showToast("已下載 index.html，記得頭像放進 assets/ 資料夾");
+  });
+
+  /* theme toggle (session only) */
+  document.getElementById("themeBtn").addEventListener("click", function(){
+    var root = document.documentElement;
+    var darkNow = root.getAttribute("data-theme") === "dark"
+      || (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    root.setAttribute("data-theme", darkNow ? "light" : "dark");
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
