@@ -143,7 +143,7 @@
     <h1>旅行<span class="cat">足跡</span></h1>
     <p class="lede">照片先以日本的縣市分類，再用地圖標出拍攝地點。點縣市按鈕看那一縣的照片，點地圖上的標記或地點標籤，可以只看某個地點。</p>
     <div class="pref-row" id="prefRow" role="group" aria-label="選擇縣市"></div>
-    <p class="pref-note">目前收錄大阪府與奈良縣，其他縣市之後陸續補上。</p>
+    <p class="pref-note">目前收錄大阪府、奈良縣、北海道、東京都、福岡縣、濟州島與澎湖縣，其他地區之後陸續補上。</p>
   </div>
 
   <div class="info">
@@ -188,8 +188,13 @@
 <script>
   /* ===== 縣市清單：新增縣市在這裡加一筆，並建立 travel-data-<id>.js ===== */
   var PREFECTURES = [
-    { id:"osaka", name:"大阪府", sub:"Osaka · 17 張照片" },
-    { id:"nara",  name:"奈良縣", sub:"Nara · 3 張照片" }
+    { id:"osaka", name:"大阪府", sub:"Osaka · 28 張照片" },
+    { id:"nara",  name:"奈良縣", sub:"Nara · 7 張照片" },
+    { id:"hokkaido", name:"北海道", sub:"Hokkaido · 30 張照片" },
+    { id:"tokyo", name:"東京都", sub:"Tokyo · 20 張照片" },
+    { id:"fukuoka", name:"福岡縣", sub:"Fukuoka · 10 張照片" },
+    { id:"jeju", name:"濟州島", sub:"Jeju · 10 張照片" },
+    { id:"penghu", name:"澎湖縣", sub:"Penghu · 10 張照片" }
   ];
 
   var prefRow = document.getElementById("prefRow");
