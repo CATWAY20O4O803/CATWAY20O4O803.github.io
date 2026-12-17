@@ -101,3 +101,9 @@ html{scrollbar-color:var(--teal) transparent}
   .card,.panel,.stat,.photo-card,.chart-card,.btn,.icon-btn,.small-btn,.chips span,.chip-btn{transition:none!important}
   section,.photo-card,.chart-card{animation:none!important}
 }
+
+/* JS tilt glare (position set from effects.js via --mx/--my) */
+.tilt{will-change:transform}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),
+    rgba(255,255,255,.28),transparent 55%);z-index:3}
