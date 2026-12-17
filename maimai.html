@@ -36,6 +36,9 @@
   .chart-card h2{margin:0 0 4px;font-size:1.4rem}.chart-card p{margin:0 0 12px;color:var(--muted)}
   svg{width:100%;height:auto;display:block}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:26px 0 10px}
+  .sec-title{font-size:1.7rem;font-weight:900;margin:44px 0 4px}.sec-sub{color:var(--muted);margin:0}
+  .photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;padding:20px 0 10px}
+  .photo-grid .card img{aspect-ratio:16/9}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
   .card:hover{border-color:var(--mint);box-shadow:var(--shadow)}
   .card button{border:none;background:none;padding:0;display:block;width:100%;min-height:0}
@@ -81,6 +84,9 @@
     <svg id="chart" viewBox="0 0 1000 360" role="img" aria-label="maimai Rating 從 2025 年 13017 上升到 2026 年 15413 的折線圖"></svg>
   </section>
   <div class="grid" id="grid"></div>
+  <h2 class="sec-title">一起玩的人</h2>
+  <p class="sec-sub">連機合照牆：跟朋友一起打的每一場，機台都幫我們留了照片。從台灣的機廳打到大阪日本橋和新宿歌舞伎町。</p>
+  <div class="photo-grid" id="photoGrid"></div>
 </main>
 
 <footer><div class="wrap">
@@ -101,6 +107,7 @@
 </dialog>
 
 <script src="maimai-data.js"></script>
+<script src="maimai-photos-data.js"></script>
 <script>
 (function(){
   var records = window.MAIMAI_RECORDS || [];
@@ -146,14 +153,30 @@
     grid.appendChild(card);
   });
 
-  var lb=document.getElementById('lightbox'), cur=0;
-  function openLb(i){cur=(i+ordered.length)%ordered.length;var r=ordered[cur];
+  var lb=document.getElementById('lightbox'), cur=0, lbMode='records';
+  function openLb(i){lbMode='records';cur=(i+ordered.length)%ordered.length;var r=ordered[cur];
     document.getElementById('lbImg').src=r.img;
     document.getElementById('lbImg').alt=r.date+' maimai B50，Rating '+r.rating;
     document.getElementById('lbTitle').textContent=r.date+' · Rating '+r.rating+'（'+r.version+'）';
     if(!lb.open) lb.showModal();}
-  document.getElementById('lbPrev').addEventListener('click',function(){openLb(cur-1);});
-  document.getElementById('lbNext').addEventListener('click',function(){openLb(cur+1);});
+  var photos=window.MAIMAI_PHOTOS||[];
+  function openPhoto(i){lbMode='photos';cur=(i+photos.length)%photos.length;var r=photos[cur];
+    document.getElementById('lbImg').src=r.img;
+    document.getElementById('lbImg').alt=r.date+' 連機合照，'+r.song;
+    document.getElementById('lbTitle').textContent=r.date+' · '+r.song+(r.partner?' · with '+r.partner:'')+(r.place?' · '+r.place:'');
+    if(!lb.open) lb.showModal();}
+  var pg=document.getElementById('photoGrid');
+  photos.forEach(function(r,idx){
+    var card=document.createElement('article');card.className='card';
+    card.innerHTML='<button type="button" aria-label="放大看 '+r.date+' '+r.song+' 連機合照"><img loading="lazy" alt="'+r.date+' 連機合照，'+r.song+'"></button>'+
+      '<div class="body"><div class="date">'+r.date+(r.place?' · '+r.place:'')+'</div><div class="rating" style="font-size:1.25rem">'+r.song+'</div>'+
+      (r.partner?'<div class="meta">with '+r.partner+'</div>':'')+'</div>';
+    card.querySelector('img').src=r.img;
+    card.querySelector('button').addEventListener('click',function(){openPhoto(idx);});
+    pg.appendChild(card);
+  });
+  document.getElementById('lbPrev').addEventListener('click',function(){lbMode==='photos'?openPhoto(cur-1):openLb(cur-1);});
+  document.getElementById('lbNext').addEventListener('click',function(){lbMode==='photos'?openPhoto(cur+1):openLb(cur+1);});
   document.getElementById('lbClose').addEventListener('click',function(){lb.close();});
   lb.addEventListener('click',function(e){if(e.target===lb)lb.close();});
 })();
