@@ -13,7 +13,7 @@
   var canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
   canvas.style.cssText =
-    "position:fixed;inset:0;z-index:15;pointer-events:none";
+    "position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none";
   document.body.appendChild(canvas);
   var ctx = canvas.getContext("2d");
 
@@ -30,7 +30,7 @@
     return {
       x: Math.random() * W,
       y: top ? -30 - Math.random() * H * 0.4 : Math.random() * H,
-      size: 7 + Math.random() * 10,
+      size: (isSmall ? 5 : 7) + Math.random() * (isSmall ? 7 : 10),
       fall: 0.45 + Math.random() * 0.85,          // falling speed
       sway: Math.random() * Math.PI * 2,           // sway phase
       swaySpeed: 0.008 + Math.random() * 0.014,
@@ -41,13 +41,21 @@
     };
   }
 
+  // device profile: phones get fewer, smaller flakes and a thinner drift
+  var isSmall = window.matchMedia("(max-width: 820px)").matches ||
+                window.matchMedia("(pointer: coarse)").matches;
+
   function resize() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth; H = window.innerHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    canvas.style.width = W + "px"; canvas.style.height = H + "px";
+    // measure the layout viewport (not the visual one) so the canvas
+    // always matches the fixed-position box, even with browser zoom
+    W = document.documentElement.clientWidth;
+    H = document.documentElement.clientHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var count = Math.min(60, Math.floor(W / 22)); // density by width, capped
+    isSmall = W <= 820 || window.matchMedia("(pointer: coarse)").matches;
+    var count = isSmall ? Math.min(34, Math.floor(W / 14))
+                        : Math.min(60, Math.floor(W / 22));
     flakes = [];
     for (var i = 0; i < count; i++) flakes.push(makeFlake(false));
   }
@@ -174,10 +182,11 @@
   }
 
   function drawSnowDrift() { // accumulated snow piled along the bottom
+    var k = isSmall ? 0.55 : 1; // drift scale by device
     var layers = [
-      { h: 30, amp: 9,  len: 260, color: "rgba(214,233,248,.85)" },
-      { h: 19, amp: 7,  len: 190, color: "rgba(238,248,255,.95)" },
-      { h: 10, amp: 5,  len: 130, color: "rgba(255,255,255,.98)" }
+      { h: 22 * k, amp: 6 * k, len: 300, color: "rgba(214,233,248,.75)" },
+      { h: 14 * k, amp: 5 * k, len: 210, color: "rgba(238,248,255,.88)" },
+      { h: 7 * k,  amp: 3.5 * k, len: 140, color: "rgba(255,255,255,.95)" }
     ];
     for (var k = 0; k < layers.length; k++) {
       var L = layers[k];
@@ -196,12 +205,14 @@
     // sparkles on the snow surface
     ctx.fillStyle = "rgba(255,255,255,.9)";
     for (var i = 0; i < 26; i++) {
-      var sx = (i * 173.3) % W, sy = H - 4 - ((i * 37.7) % 16);
+      var sx = (i * 173.3) % W, sy = H - 3 - ((i * 37.7) % 10);
       ctx.beginPath(); ctx.arc(sx, sy, 1.3, 0, Math.PI * 2); ctx.fill();
     }
   }
 
   window.addEventListener("resize", resize);
+  window.addEventListener("orientationchange", resize);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", resize);
   resize();
   requestAnimationFrame(step);
 
