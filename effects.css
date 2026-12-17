@@ -1,0 +1,103 @@
+/* CATWAY portfolio — visual effects layer (pure CSS, respects reduced motion) */
+
+/* animated aurora backdrop */
+body{position:relative;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;
+  filter:blur(70px);pointer-events:none;opacity:.55}
+body::before{width:55vmax;height:55vmax;top:-22vmax;right:-16vmax;
+  background:radial-gradient(circle at 35% 35%,var(--mint),transparent 65%);
+  animation:aurora-a 16s ease-in-out infinite alternate}
+body::after{width:48vmax;height:48vmax;bottom:-24vmax;left:-15vmax;
+  background:radial-gradient(circle at 60% 40%,var(--amber),transparent 65%);
+  opacity:.32;animation:aurora-b 20s ease-in-out infinite alternate}
+@keyframes aurora-a{to{transform:translate(-9vmax,7vmax) scale(1.18) rotate(24deg)}}
+@keyframes aurora-b{to{transform:translate(8vmax,-6vmax) scale(1.12) rotate(-20deg)}}
+
+/* entrance */
+.hero{animation:rise .8s cubic-bezier(.2,.8,.25,1) both}
+.hero .idcard{animation:rise .8s .15s cubic-bezier(.2,.8,.25,1) both,floaty 7s 1.2s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* flowing gradient headline accent */
+h1 .cat{background:linear-gradient(92deg,var(--teal),var(--mint),var(--amber),var(--teal));
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:220% 0}}
+
+/* nav underline slide */
+nav.links a{position:relative}
+nav.links a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:3px;
+  border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--amber));
+  transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+nav.links a:hover::after,nav.links a:focus-visible::after{transform:scaleX(1)}
+
+/* buttons: shine sweep + lift */
+.btn,.icon-btn,.small-btn{position:relative;overflow:hidden;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.btn::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
+  transform:translateX(-120%);transition:transform .6s ease;pointer-events:none}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(18,38,63,.22)}
+.btn:hover::before{transform:translateX(120%)}
+.btn:active,.icon-btn:active,.small-btn:active{transform:translateY(0) scale(.97)}
+
+/* cards & panels: lift, glow ring, top light bar */
+.card,.panel,.stat,.photo-card,.chart-card{position:relative;
+  transition:transform .35s cubic-bezier(.2,.8,.25,1),box-shadow .35s ease,border-color .35s ease}
+.card::before,.panel::before,.stat::before{content:"";position:absolute;top:0;left:14px;right:14px;height:3px;
+  border-radius:0 0 99px 99px;background:linear-gradient(90deg,var(--teal),var(--mint),var(--amber));
+  opacity:0;transform:scaleX(.4);transition:opacity .35s ease,transform .35s ease}
+.card:hover,.panel:hover,.stat:hover,.photo-card:hover,.chart-card:hover{
+  transform:translateY(-6px);border-color:var(--mint);
+  box-shadow:0 22px 44px rgba(18,38,63,.20),0 0 0 1px var(--mint),0 0 26px color-mix(in srgb,var(--mint) 38%,transparent)}
+.card:hover::before,.panel:hover::before,.stat:hover::before{opacity:1;transform:scaleX(1)}
+.photo-card img,.photo-grid img{transition:transform .5s cubic-bezier(.2,.8,.25,1)}
+.photo-card:hover img,.photo-grid figure:hover img{transform:scale(1.06)}
+
+/* chips pop */
+.chips span,.chip-btn{transition:transform .25s ease,background .25s ease,color .25s ease}
+.chips span:hover,.chip-btn:hover{transform:translateY(-3px) rotate(-1deg)}
+
+/* skill bars shimmer */
+.bar i{position:relative;overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.5) 50%,transparent 75%);
+  transform:translateX(-120%);animation:shimmer 3.2s ease-in-out infinite}
+@keyframes shimmer{55%,100%{transform:translateX(120%)}}
+
+/* id card holographic sheen */
+.idcard::before{content:"";position:absolute;inset:-40%;
+  background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.20) 50%,transparent 58%);
+  transform:translateX(-70%);animation:sheen 5.5s ease-in-out infinite;pointer-events:none;z-index:2}
+@keyframes sheen{45%,100%{transform:translateX(70%)}}
+.idcard img{transition:transform .4s ease}
+.idcard:hover img{transform:scale(1.05) rotate(-2deg)}
+
+/* timeline dots pulse */
+.tl div::before{animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--mint) 55%,transparent)}
+  50%{box-shadow:0 0 0 8px transparent}}
+
+/* section title underline grows in */
+.sec-head h2,.sec-title{position:relative}
+.sec-head h2::after{content:"";position:absolute;left:0;bottom:-6px;height:4px;width:100%;
+  border-radius:99px;background:linear-gradient(90deg,var(--teal),transparent);
+  transform-origin:left;animation:grow 1s ease both;animation-timeline:view();animation-range:entry 0% entry 60%}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* scroll reveal (progressive enhancement) */
+@supports (animation-timeline:view()){
+  section,.photo-card,.chart-card{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  @keyframes reveal{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+}
+
+/* selection + scrollbar */
+::selection{background:var(--mint);color:#0a1728}
+html{scrollbar-color:var(--teal) transparent}
+
+@media (prefers-reduced-motion:reduce){
+  body::before,body::after,.hero,.hero .idcard,h1 .cat,.bar i::after,.idcard::before,.tl div::before{animation:none!important}
+  .card,.panel,.stat,.photo-card,.chart-card,.btn,.icon-btn,.small-btn,.chips span,.chip-btn{transition:none!important}
+  section,.photo-card,.chart-card{animation:none!important}
+}
