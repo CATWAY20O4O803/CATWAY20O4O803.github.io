@@ -13,7 +13,7 @@
   var canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
   canvas.style.cssText =
-    "position:fixed;inset:0;z-index:-1;pointer-events:none";
+    "position:fixed;inset:0;z-index:15;pointer-events:none";
   document.body.appendChild(canvas);
   var ctx = canvas.getContext("2d");
 
@@ -75,34 +75,82 @@
     ctx.fillStyle = "#d98a1f";
     ctx.beginPath(); ctx.arc(0, 0, s * 0.34, 0, Math.PI * 2); ctx.fill();
   }
-  function maple(s) { // orange-red maple leaf (stylized star leaf)
-    ctx.fillStyle = "#e2601c";
+  function sakuraFlower(s) { // full 🌸-style blossom: five petals + stamen dots
+    for (var i = 0; i < 5; i++) {
+      ctx.save();
+      ctx.rotate((i / 5) * Math.PI * 2);
+      ctx.fillStyle = "#f9c5d5";
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(-s * 0.55, -s * 0.35, -s * 0.5, -s * 1.05, 0, -s * 0.8);
+      ctx.bezierCurveTo(s * 0.5, -s * 1.05, s * 0.55, -s * 0.35, 0, 0);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.fillStyle = "#e2608a";
+    ctx.beginPath(); ctx.arc(0, 0, s * 0.22, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fff3b0";
+    for (var j = 0; j < 5; j++) {
+      var a = (j / 5) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.arc(Math.cos(a) * s * 0.34, Math.sin(a) * s * 0.34, s * 0.09, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  function mapleLeaf(s) { // 🍁-style: five serrated lobes, orange-red
+    var grad = ctx.createLinearGradient(0, -s, 0, s);
+    grad.addColorStop(0, "#f07d1a"); grad.addColorStop(1, "#c93a12");
+    ctx.fillStyle = grad;
     ctx.beginPath();
-    for (var i = 0; i < 10; i++) {
-      var a = (i / 10) * Math.PI * 2 - Math.PI / 2;
-      var r = i % 2 === 0 ? s : s * 0.45;
-      var x = Math.cos(a) * r, y = Math.sin(a) * r;
-      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    var lobes = [-1.15, -0.58, 0, 0.58, 1.15]; // lobe directions (radians from up)
+    var lens  = [0.72, 0.92, 1.05, 0.92, 0.72];
+    for (var i = 0; i < lobes.length; i++) {
+      var a = lobes[i] - Math.PI / 2, L = s * lens[i];
+      var tipX = Math.cos(a) * L, tipY = Math.sin(a) * L;
+      var side = 0.34;
+      var lx = Math.cos(a - side) * L * 0.55, ly = Math.sin(a - side) * L * 0.55;
+      var rx = Math.cos(a + side) * L * 0.55, ry = Math.sin(a + side) * L * 0.55;
+      if (i === 0) ctx.moveTo(lx, ly); else ctx.lineTo(lx, ly);
+      ctx.lineTo(tipX, tipY); ctx.lineTo(rx, ry);
+      ctx.lineTo(Math.cos(a + 0.29) * s * 0.3, Math.sin(a + 0.29) * s * 0.3);
     }
     ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = "#b34a12"; ctx.lineWidth = Math.max(1, s * 0.09);
-    ctx.beginPath(); ctx.moveTo(0, s * 0.3); ctx.lineTo(0, s * 1.15); ctx.stroke();
+    ctx.strokeStyle = "#8f2d0c"; ctx.lineWidth = Math.max(1, s * 0.09);
+    ctx.beginPath(); ctx.moveTo(0, s * 0.25); ctx.lineTo(s * 0.12, s * 1.2); ctx.stroke();
   }
-  function snow(s) { // soft white flake with sparkle arms
-    ctx.fillStyle = "rgba(255,255,255,.95)";
-    ctx.beginPath(); ctx.arc(0, 0, s * 0.45, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = "rgba(190,220,240,.9)";
-    ctx.lineWidth = Math.max(1, s * 0.1);
-    for (var i = 0; i < 3; i++) {
-      var a = (i / 3) * Math.PI;
-      ctx.beginPath();
-      ctx.moveTo(Math.cos(a) * -s, Math.sin(a) * -s);
-      ctx.lineTo(Math.cos(a) * s, Math.sin(a) * s);
-      ctx.stroke();
+  function snowCrystal(s) { // ❄-style: six branched arms
+    ctx.strokeStyle = "rgba(235,246,255,.95)";
+    ctx.lineCap = "round";
+    for (var i = 0; i < 6; i++) {
+      ctx.save();
+      ctx.rotate((i / 6) * Math.PI * 2);
+      ctx.lineWidth = Math.max(1.2, s * 0.14);
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -s); ctx.stroke();
+      ctx.lineWidth = Math.max(1, s * 0.1);
+      [-0.62, -0.38].forEach(function (t) {
+        var y = s * t, len = s * (t === -0.62 ? 0.34 : 0.26);
+        ctx.beginPath();
+        ctx.moveTo(0, y); ctx.lineTo(-len, y - len * 0.8);
+        ctx.moveTo(0, y); ctx.lineTo(len, y - len * 0.8);
+        ctx.stroke();
+      });
+      ctx.restore();
     }
   }
-  var painters = { spring: sakura, summer: chrysanthemum, autumn: maple, winter: snow };
-  var paint = painters[season];
+  function blueDot(s) { // pale blue snow dot
+    ctx.fillStyle = "rgba(165,216,245,.9)";
+    ctx.beginPath(); ctx.arc(0, 0, s * 0.42, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.85)";
+    ctx.beginPath(); ctx.arc(-s * 0.13, -s * 0.13, s * 0.16, 0, Math.PI * 2); ctx.fill();
+  }
+  // spring & winter mix two shapes; summer & autumn use one
+  var painters = {
+    spring: [sakuraFlower, sakura],
+    summer: [chrysanthemum],
+    autumn: [mapleLeaf],
+    winter: [snowCrystal, blueDot]
+  };
+  var paintSet = painters[season];
 
   function step() {
     ctx.clearRect(0, 0, W, H);
@@ -117,11 +165,40 @@
       ctx.translate(x, f.y);
       ctx.rotate(f.angle);
       ctx.globalAlpha = f.alpha;
-      paint(f.size);
+      paintSet[i % paintSet.length](f.size);
       ctx.restore();
     }
     ctx.globalAlpha = 1;
+    if (season === "winter") drawSnowDrift();
     requestAnimationFrame(step);
+  }
+
+  function drawSnowDrift() { // accumulated snow piled along the bottom
+    var layers = [
+      { h: 30, amp: 9,  len: 260, color: "rgba(214,233,248,.85)" },
+      { h: 19, amp: 7,  len: 190, color: "rgba(238,248,255,.95)" },
+      { h: 10, amp: 5,  len: 130, color: "rgba(255,255,255,.98)" }
+    ];
+    for (var k = 0; k < layers.length; k++) {
+      var L = layers[k];
+      ctx.fillStyle = L.color;
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      for (var x = 0; x <= W; x += 14) {
+        var y = H - L.h
+          + Math.sin((x / L.len) * Math.PI * 2 + k * 1.7) * L.amp
+          + Math.sin((x / (L.len * 0.37)) * Math.PI * 2 + k) * L.amp * 0.35;
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(W, H);
+      ctx.closePath(); ctx.fill();
+    }
+    // sparkles on the snow surface
+    ctx.fillStyle = "rgba(255,255,255,.9)";
+    for (var i = 0; i < 26; i++) {
+      var sx = (i * 173.3) % W, sy = H - 4 - ((i * 37.7) % 16);
+      ctx.beginPath(); ctx.arc(sx, sy, 1.3, 0, Math.PI * 2); ctx.fill();
+    }
   }
 
   window.addEventListener("resize", resize);
