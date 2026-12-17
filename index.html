@@ -212,7 +212,7 @@
         <div><dt>背景</dt><dd>NPTU CSAI</dd></div>
         <div><dt>目前</dt><dd>研究生</dd></div>
         <div><dt>主攻</dt><dd>ML・IoT・嵌入式</dd></div>
-        <div><dt>公開 Repo</dt><dd>8 個</dd></div>
+        <div><dt>公開 Repo</dt><dd>9 個</dd></div>
       </dl>
     </aside>
   </div>
@@ -242,7 +242,7 @@
   <!-- ===== 專案：資料在頁面下方 script 的 PROJECTS 陣列，加新專案往那裡加一筆 ===== -->
   <section id="projects" aria-labelledby="projects-h">
     <div class="sec-head"><span class="mono">02</span><h2 id="projects-h">公開專案</h2></div>
-    <p class="sec-sub">以下 8 個是 GitHub 上的公開 repo（2026-12-13 快照）。可以用分類、關鍵字或排序找專案，點標題直接進 repo。</p>
+    <p class="sec-sub">以下 9 個是 GitHub 上的公開 repo（2026-12-17 快照）。可以用分類、關鍵字或排序找專案，點標題直接進 repo。</p>
     <div class="controls" role="group" aria-label="專案篩選">
       <button class="chip-btn" type="button" data-filter="all" aria-pressed="true">全部</button>
       <button class="chip-btn" type="button" data-filter="ml" aria-pressed="false">機器學習與資料</button>
@@ -268,10 +268,10 @@
     <div class="skills">
       <div>
         <h3>語言與工具（依專案數）</h3>
-        <div class="bar-row"><div class="lab">Python <span>5 / 8 個專案</span></div><div class="bar"><i style="width:62.5%"></i></div></div>
-        <div class="bar-row"><div class="lab">C++（嵌入式） <span>2 / 8 個專案</span></div><div class="bar"><i class="amber" style="width:25%"></i></div></div>
-        <div class="bar-row"><div class="lab">Jupyter Notebook <span>1 / 8 個專案</span></div><div class="bar"><i class="mint" style="width:12.5%"></i></div></div>
-        <div class="bar-row"><div class="lab">Unity <span>1 / 8 個專案</span></div><div class="bar"><i class="navy" style="width:12.5%"></i></div></div>
+        <div class="bar-row"><div class="lab">Python <span>6 / 9 個專案</span></div><div class="bar"><i style="width:66.7%"></i></div></div>
+        <div class="bar-row"><div class="lab">C++（嵌入式） <span>2 / 9 個專案</span></div><div class="bar"><i class="amber" style="width:22.2%"></i></div></div>
+        <div class="bar-row"><div class="lab">Jupyter Notebook <span>1 / 9 個專案</span></div><div class="bar"><i class="mint" style="width:11.1%"></i></div></div>
+        <div class="bar-row"><div class="lab">Unity <span>1 / 9 個專案</span></div><div class="bar"><i class="navy" style="width:11.1%"></i></div></div>
       </div>
       <div>
         <h3>領域關鍵字</h3>
@@ -280,6 +280,7 @@
           <span>ESP32</span><span>感測器整合</span><span>陀螺儀</span><span>血氧感測</span>
           <span>資料擷取</span><span>天氣資料</span><span>機器人</span>
           <span>Unity 遊戲</span><span>雲端與 IoT</span><span>企業網路安全</span>
+          <span>MQTT</span><span>Gemini AI Skill</span><span>Function Calling</span><span>Streamlit</span><span>Wokwi 模擬</span><span>智慧冷鏈</span>
         </div>
       </div>
     </div>
@@ -406,16 +407,20 @@
 <footer>
   <div class="wrap">
     <span>© <span id="year"></span> 施凱崴（CATWAY20O4O803）</span>
-    <span>專案資料快照：2026-12-13，來源 <a href="https://github.com/CATWAY20O4O803" target="_blank" rel="noopener">github.com/CATWAY20O4O803</a></span>
+    <span>專案資料快照：2026-12-17，來源 <a href="https://github.com/CATWAY20O4O803" target="_blank" rel="noopener">github.com/CATWAY20O4O803</a></span>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-  /* ===== 專案資料（2026-12-13 自 GitHub 取得）=====
+  /* ===== 專案資料（2026-12-17 自 GitHub 取得）=====
      新增專案：在陣列裡加一筆即可，cat 可填 ml / iot / game */
   var PROJECTS = [
+    { name:"smart-cold-chain-guardian", cat:"iot", catLabel:"嵌入式與 IoT", lang:"Python", langColor:"#3572A5",
+      desc:"Smart Cold-Chain Guardian：雲端＋IoT 智慧冷鏈監控，ESP32（Wokwi 模擬）經 MQTT 上傳溫濕度，Gemini AI Skill 以 Function Calling 讀 SOP 判斷異常，Streamlit 儀表板即時呈現。2026 年 12 月雲端運算與物聯網課程專題，已完成分享與繳交。",
+      created:"2026-12-14", updated:"2026-12-14",
+      url:"https://github.com/CATWAY20O4O803/smart-cold-chain-guardian" },
     { name:"machine_learning", cat:"ml", catLabel:"機器學習與資料", lang:"—", langColor:"#8b9bab",
       desc:"2026 年 11 月新建立的機器學習 repo，內容建置中——研究所階段的成果會陸續放進來。",
       created:"2026-11-12", updated:"2026-11-12",
